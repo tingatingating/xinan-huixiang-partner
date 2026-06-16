@@ -23,7 +23,7 @@ fi
 git add docs/ README.md .gitignore scripts/
 git diff --cached --quiet || git commit -m "Update GitHub Pages site"
 
-REMOTE="git@github.com:${USER}/${REPO}.git"
+REMOTE="https://github.com/${USER}/${REPO}.git"
 if git remote get-url origin >/dev/null 2>&1; then
   git remote set-url origin "$REMOTE"
 else
@@ -31,6 +31,7 @@ else
 fi
 
 echo ">>> 推送到 $REMOTE"
+echo "（若提示登录，请在浏览器完成 GitHub 授权，或使用 Personal Access Token 作为密码）"
 git push -u origin main
 
 echo ""
