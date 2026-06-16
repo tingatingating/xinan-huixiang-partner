@@ -6,7 +6,7 @@
 
 部署完成后访问：
 
-**https://\<你的GitHub用户名\>.github.io/xinan-huixiang-partner/**
+**https://tingatingating.github.io/xinan-huixiang-partner/**
 
 ## 一键部署
 
@@ -25,7 +25,7 @@
 ```bash
 cd "/Users/dingting/Documents/新安回响"
 chmod +x scripts/deploy_github_pages.sh
-./scripts/deploy_github_pages.sh <你的GitHub用户名>
+./scripts/deploy_github_pages.sh tingatingating
 ```
 
 首次推送后，在 GitHub 仓库 **Settings → Pages** 中：

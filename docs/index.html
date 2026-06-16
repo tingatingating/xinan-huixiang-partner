@@ -450,6 +450,37 @@
       opacity: 0.75;
     }
 
+    .contact-list {
+      display: inline-block;
+      text-align: left;
+      margin: 1.25rem auto 0;
+      padding: 1.25rem 1.75rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      max-width: 420px;
+    }
+
+    .contact-list p {
+      margin-bottom: 0.65rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .contact-list strong {
+      flex-shrink: 0;
+      min-width: 3.5em;
+      opacity: 0.9;
+    }
+
+    .contact-list a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-list a:hover { opacity: 0.85; }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -940,8 +971,13 @@
         <p>南头古城 · 同源馆（文化同心 / 经济同体 / 山海同貌）</p>
         <p style="margin-top:1rem;"><strong>团体合作 / 对公结算</strong></p>
         <p>城屿回响工作室</p>
-        <p>请联系商务对接人获取对公账户、合同及发票信息</p>
-        <p class="note">本文档由城屿回响工作室编制，内容以现场运营规则及小程序当前版本为准。</p>
+        <div class="contact-list">
+          <p><strong>公众号</strong><span>城屿回响</span></p>
+          <p><strong>邮箱</strong><span><a href="mailto:dingting7@foxmail.com">dingting7@foxmail.com</a></span></p>
+          <p><strong>微信</strong><span>Juliette-Wu</span></p>
+          <p><strong>电话</strong><span><a href="tel:15876640628">15876640628</a></span></p>
+        </div>
+        <p class="note">对公账户、合同及发票信息请联系以上方式获取。本文档由城屿回响工作室编制，内容以现场运营规则及小程序当前版本为准。</p>
       </div>
     </section>
 
