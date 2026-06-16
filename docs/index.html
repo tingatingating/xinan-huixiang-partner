@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新安回响 · 合作方项目介绍</title>
+  <meta name="description" content="深圳南头古城实景解密寻迹 · 城屿回响工作室 B2B 合作介绍" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --bg-card: #fffdf9;
+      --red: #9b1b30;
+      --red-dark: #7a1526;
+      --pink: #e8487a;
+      --brown: #8b4513;
+      --text: #332e2a;
+      --text-muted: #6b6560;
+      --border: rgba(155, 27, 48, 0.15);
+      --sidebar-w: 4px;
+      --max-w: 1080px;
+      --shadow: 0 8px 32px rgba(51, 46, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Songti SC", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ── nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--red);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    /* ── hero ── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      color: var(--red);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--brown);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta p { margin-bottom: 0.25rem; }
+
+    .price-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 2px solid var(--red);
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .price-badge .amount {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .price-badge .label { font-size: 0.85rem; color: var(--text-muted); }
+
+    .hero-visual {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── sections ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 52px;
+      background: var(--red);
+      color: #fff;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 0.3em;
+      font-size: 0.8rem;
+      padding: 1rem 0;
+      text-align: center;
+      border-radius: 2px;
+    }
+
+    .section-title-wrap h2 {
+      font-size: 1.6rem;
+      color: var(--red);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title-wrap .num-label {
+      font-size: 0.8rem;
+      color: var(--pink);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── cards & tables ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--red);
+    }
+
+    blockquote {
+      background: #f5ebe8;
+      border-left: 4px solid var(--red);
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--text-muted);
+      font-style: normal;
+      border-radius: 0 4px 4px 0;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    thead { background: var(--red); color: #fff; }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:nth-child(even) { background: rgba(247, 243, 236, 0.6); }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ── highlights grid ── */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .highlight-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-item .num {
+      font-size: 0.75rem;
+      color: var(--pink);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-item h4 {
+      color: var(--red);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── flow ── */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--brown);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .flow span:not(.arrow) {
+      background: rgba(155, 27, 48, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .flow .arrow { color: var(--red); font-weight: bold; }
+
+    /* ── images ── */
+    .img-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .img-row img {
+      max-height: 120px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .img-full {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+      margin: 1rem 0;
+    }
+
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .img-grid img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── chapters timeline ── */
+    .chapters {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1rem;
+      align-items: start;
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .chapter-label {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .chapter h4 { color: var(--brown); margin-bottom: 0.35rem; }
+
+    .chapter p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-a { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── team ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .team-card .name {
+      font-size: 1.15rem;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .team-card .edu { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+    .team-card .role { font-size: 0.9rem; color: var(--brown); }
+
+    /* ── contact footer ── */
+    .contact {
+      background: var(--red);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .contact h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact p {
+      margin-bottom: 0.5rem;
+      opacity: 0.95;
+    }
+
+    .contact .note {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: rgba(155, 27, 48, 0.1);
+      color: var(--red);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    ul.bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--red);
+    }
+
+    .warn {
+      background: #fff8f0;
+      border: 1px solid #e8c4a0;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: #8b4513;
+      margin-bottom: 1rem;
+    }
+
+    .page-footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  
+    @media print {
+      .nav { display: none !important; }
+      section { page-break-inside: avoid; break-inside: avoid; }
+      .contact { page-break-inside: avoid; }
+      body { background: #fff; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">新安回响</a>
+      <ul class="nav-links">
+        <li><a href="#positioning">定位</a></li>
+        <li><a href="#highlights">亮点</a></li>
+        <li><a href="#experience">体验</a></li>
+        <li><a href="#venues">场馆</a></li>
+        <li><a href="#b2b">合作方案</a></li>
+        <li><a href="#team">团队</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="hero-tag">B2B 合作方专用 · 2026</span>
+      <h1>新安回响</h1>
+      <p class="hero-sub">古城实景解密寻迹 · 深圳南头古城</p>
+      <div class="hero-meta">
+        <p>出品方：城屿回响工作室</p>
+        <p>适用：旅行社 · 研学机构 · 企业团建 · 景区渠道</p>
+      </div>
+      <div class="price-badge">
+        <span class="amount">¥69.9</span>
+        <span class="label">/ 人 · 全套三章（团体合作价）</span>
+      </div>
+      <div class="tags">
+        <span class="tag">#深圳有历史吗</span>
+        <span class="tag">#新安回响解密游戏</span>
+        <span class="tag">#南头古城文化体验</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/hero.png" alt="新安回响产品展示" />
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 定位 -->
+    <section id="positioning">
+      <div class="section-head">
+        <div class="section-num">定位</div>
+        <div class="section-title-wrap">
+          <div class="num-label">01</div>
+          <h2>一句话定位</h2>
+        </div>
+      </div>
+      <div class="card">
+        <p style="font-size:1.2rem;color:var(--red);font-weight:600;margin-bottom:1rem;">
+          用一场实景解密，回答「深圳有没有历史」。
+        </p>
+        <p>
+          《新安回响》是落地于深圳南头古城的沉浸式历史解谜体验产品。玩家手持实体解密手册，
+          在微信小程序引导下，穿梭于古城博物馆与历史建筑之间，通过观察、推理与协作，
+          逐步揭开一位清代封疆大吏尘封的人生故事。
+        </p>
+        <blockquote>
+          收到手册，走出家门，走进城市文化的脉络，进入解密心流——进行一场智力与历史碰撞、过去与现在交融的体验。
+          <cite>——城屿回响公众号</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 02 合作价值 -->
+    <section id="value">
+      <div class="section-head">
+        <div class="section-num">合作价值</div>
+        <div class="section-title-wrap">
+          <div class="num-label">02</div>
+          <h2>为什么值得合作</h2>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>维度</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>差异化</strong></td><td>「实景 + 博物馆 + 解谜 + 小程序」四合一，非传统导览或室内密室</td></tr>
+          <tr><td><strong>落地成熟</strong></td><td>已与南头古城管理方建立授权/合作关系，三轮内测，运营团队参与专业反馈</td></tr>
+          <tr><td><strong>门槛友好</strong></td><td>团体合作价 69.9 元/人（全套三章），适合深圳一日游/半日深度游增值项</td></tr>
+          <tr><td><strong>操作清晰</strong></td><td>同源馆统一取货，小程序自助推进，卡关有官方线索兜底</td></tr>
+          <tr><td><strong>内容可传播</strong></td><td>自带社交话题标签，适合行前种草与社媒传播</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 03 产品亮点 -->
+    <section id="highlights">
+      <div class="section-head">
+        <div class="section-num">产品亮点</div>
+        <div class="section-title-wrap">
+          <div class="num-label">03</div>
+          <h2>产品亮点</h2>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight-item">
+          <div class="num">亮点 01</div>
+          <h4>真实历史，不是架空剧本</h4>
+          <p>主线人物叶名琛（道光十五年进士、广东巡抚），与文天祥精神形成对照。文氏祠、县衙、海防图、天下舆地图、牌匾、南头1820、东莞会馆——均可考据。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="num">亮点 02</div>
+          <h4>古城即游戏场，博物馆即关卡</h4>
+          <p>串联十一处（+）历史建筑与博物馆展线，将「逛古城」变为有目标的探险。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="num">亮点 03</div>
+          <h4>双载体沉浸</h4>
+          <p>实体解密手册提供「物证」，微信小程序担任「叙事引擎」，可分日续玩。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="num">亮点 04</div>
+          <h4>三层递进叙事</h4>
+          <p>信与义 → 名与图 → 人与命。从破损信件到「三枚铜币换一段人生」，完整人物命运闭环。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="num">亮点 05</div>
+          <h4>仪式感开箱</h4>
+          <p>扫码定位 → 输入密码 → 宝箱开启 → 信件 + 铜币信物。极适合团建记忆点与社交传播。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="num">亮点 06</div>
+          <h4>友好难度 + 官方兜底</h4>
+          <p>线索提示不限次；每章 3 次免费看答案；揭晓后仍需本人提交，保护闯关仪式感。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>三章节动线</h3>
+        <div class="chapters">
+          <div class="chapter">
+            <div class="chapter-label">第一章<br>信与义</div>
+            <div>
+              <h4>信国公文氏祠 · 新安县衙 · 同源馆（经济同体）</h4>
+              <p>破损信件 → 文天祥线索 → 县衙制度文化 → 开启第一个宝箱</p>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-label">第二章<br>名与图</div>
+            <div>
+              <h4>同源馆（文化同心）· 海防/舆图展陈</h4>
+              <p>广东海防图 × 深圳地铁图 × 水陆塘汛舆图 ——「地名是时空锚点」→ 第二个宝箱</p>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-label">第三章<br>人与命</div>
+            <div>
+              <h4>牌匾故事馆 · 南头1820 · 东莞会馆</h4>
+              <p>牌匾年份 → 药房密码 → 揭晓叶名琛 → 东莞会馆终章回响</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-row">
+        <img src="assets/letter1.png" alt="初始信件" />
+        <img src="assets/treasure.png" alt="宝箱" />
+        <img src="assets/coin.png" alt="铜币信物" />
+        <img src="assets/manual.png" alt="手册物料" />
+      </div>
+    </section>
+
+    <!-- 04 游玩体验 -->
+    <section id="experience">
+      <div class="section-head">
+        <div class="section-num">游玩体验</div>
+        <div class="section-title-wrap">
+          <div class="num-label">04</div>
+          <h2>游玩体验全流程</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>出发前</h3>
+        <ul class="bullets">
+          <li>于 <strong>南头古城同源馆</strong>（文化同心 / 经济同体 / 山海同貌）领取材料包，或由我方批量配送</li>
+          <li>微信搜索「新安回响」→ 扫描材料包二维码或输入兑换码</li>
+          <li>建议 <strong>2–4 人/组</strong> 协作体验</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>游玩中（全套约 4–6 小时，可分日完成）</h3>
+        <div class="flow">
+          <span>同源馆领取</span><span class="arrow">→</span>
+          <span>小程序+手册解谜</span><span class="arrow">→</span>
+          <span>推理验证</span><span class="arrow">→</span>
+          <span>穿梭场馆</span><span class="arrow">→</span>
+          <span>扫码定位</span><span class="arrow">→</span>
+          <span>开箱获信物</span><span class="arrow">→</span>
+          <span>解锁下一章</span>
+        </div>
+        <ul class="bullets" style="margin-top:1rem;">
+          <li><strong>抬头看、低头查、动手算</strong>：影壁、对联、官服补子、舆图印章……</li>
+          <li><strong>古今对照</strong>：深圳地铁图与清代海防图、水陆塘汛舆图叠合</li>
+          <li><strong>情绪曲线</strong>：好奇 → 推理 → 惊喜 → 沉思 → 余韵</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>结束后</h3>
+        <p>完整走完三章，深度读懂南头古城「人物—制度—地理—命运」叙事线，适合复盘分享、研学报告、企业团建总结。</p>
+      </div>
+    </section>
+
+    <!-- 05 场馆 -->
+    <section id="venues">
+      <div class="section-head">
+        <div class="section-num">开放时间</div>
+        <div class="section-title-wrap">
+          <div class="num-label">05</div>
+          <h2>重点场馆与开放时间</h2>
+        </div>
+      </div>
+
+      <div class="warn">⚠ 各博物馆中藏有解密线索，须按开放时间规划行程，避免「时空大门关闭」。</div>
+
+      <img class="img-full" src="assets/venues.png" alt="重点场馆一览与解密步骤" />
+
+      <table>
+        <thead>
+          <tr><th>场馆</th><th>开放时间</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>新安县衙</td><td>周二至周五 10:00–18:00；周六日 10:00–20:00</td><td><strong>周一闭馆</strong></td></tr>
+          <tr><td>看图说话</td><td>周二至周日 10:00–18:00</td><td><strong>周一闭馆</strong></td></tr>
+          <tr><td>牌匾故事馆</td><td>周二至周日 10:00–18:00</td><td><strong>周一闭馆</strong></td></tr>
+          <tr><td>信国公文氏祠</td><td>周二至周日 10:00–18:00</td><td><strong>周一闭馆</strong></td></tr>
+          <tr><td>同源馆</td><td>周一至周五 10:00–12:00、13:30–20:00<br>周末 10:00–12:00、13:30–20:30</td><td><strong>取货点；含午休</strong></td></tr>
+          <tr><td>南头古城 1820 数字展</td><td>周一至周五 10:00–12:00、13:30–20:00<br>周末 10:00–12:00、13:30–20:30</td><td>含午休</td></tr>
+        </tbody>
+      </table>
+
+      <ul class="bullets" style="margin-top:1rem;">
+        <li><strong>周一</strong> 多数场馆闭馆，不建议安排全套解密行程</li>
+        <li>完整三章建议预留 <strong>4–6 小时</strong>（不含午餐），或拆分为半日 + 半日</li>
+      </ul>
+    </section>
+
+    <!-- 06 B2B -->
+    <section id="b2b">
+      <div class="section-head">
+        <div class="section-num">团体合作</div>
+        <div class="section-title-wrap">
+          <div class="num-label">06</div>
+          <h2>团体合作方案</h2>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>项目</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>产品内容</td><td>《新安回响》全套材料包（第一、二、三章）</td></tr>
+          <tr><td><strong>团体合作价</strong></td><td><strong>69.9 元/人</strong>（含实体解密手册 + 三章兑换码）</td></tr>
+          <tr><td>取货/核销</td><td>南头古城同源馆（文化同心 / 经济同体 / 山海同貌）</td></tr>
+          <tr><td>跟随讲解</td><td>单日团体 <strong>超过 50 人</strong>，可提供 1 天跟随讲解服务（开场说明、动线指引、关键节点答疑）</td></tr>
+          <tr><td>C 端参考价</td><td>第一章 29.9 元；第二、三章打包 59.9 元</td></tr>
+        </tbody>
+      </table>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h3>结算政策</h3>
+        <ul class="bullets">
+          <li>合作方通过对公账户与我方结算</li>
+          <li>支持开具正规发票（税目与开票信息请联系商务对接）</li>
+          <li>建议提前 <strong>3–5 个工作日</strong> 确认人数并完成付款</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>带团实操规范</h3>
+        <table>
+          <thead><tr><th>规范项</th><th>要求</th></tr></thead>
+          <tbody>
+            <tr><td>小组规模</td><td><strong>2–4 人/组</strong></td></tr>
+            <tr><td>批次规模</td><td>每批次 <strong>不超过 20 人</strong></td></tr>
+            <tr><td>批次间隔</td><td>相邻批次 <strong>间隔 15 分钟</strong></td></tr>
+            <tr><td>预约</td><td><strong>无需提前预约</strong>；须遵循博物馆开放时间</td></tr>
+            <tr><td>大团讲解</td><td>50 人/天以上，提前沟通跟随讲解需求</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted);">
+          <strong>示例（80 人团）：</strong>分 4 批，10:00 / 10:15 / 10:30 / 10:45 分批同源馆领取材料包；各批内再拆 2–4 人小组自由解谜。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>合作模式</h3>
+        <ul class="bullets">
+          <li>团体采购：按人数统一结算，同源馆取货或集中配送</li>
+          <li>一日游打包：「南头古城经典游 + 新安回响」联售</li>
+          <li>研学合作：提供无剧透版带团手册（可另行索取）</li>
+          <li>企业团建：叠加跟随讲解、定制开场白</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07 品控 & 客群 -->
+    <section id="trust">
+      <div class="section-head">
+        <div class="section-num">品控背书</div>
+        <div class="section-title-wrap">
+          <div class="num-label">07</div>
+          <h2>官方合作与目标客群</h2>
+        </div>
+      </div>
+
+      <ul class="bullets" style="margin-bottom:1.5rem;">
+        <li>已与 <strong>南头古城管理方</strong> 建立授权/合作关系</li>
+        <li>持有实物样本展示等相关授权文件（商务洽谈时可提供查阅）</li>
+        <li>三轮内测：历史爱好者 / 古城运营团队 / Lood 俱乐部主理人</li>
+      </ul>
+
+      <table>
+        <thead><tr><th>客群</th><th>推荐理由</th><th>建议打包</th></tr></thead>
+        <tbody>
+          <tr><td>本地青年/情侣/朋友</td><td>周末轻冒险、文化社交</td><td>半日古城游 + 新安回响全套</td></tr>
+          <tr><td>亲子家庭（12 岁+）</td><td>历史启蒙 + 逻辑训练</td><td>第一章半日，或全套分两日</td></tr>
+          <tr><td>研学机构</td><td>可考据、有场馆、有任务</td><td>全套 + 复盘问答</td></tr>
+          <tr><td>企业团建</td><td>协作解谜、线下仪式感</td><td>全套 + 跟随讲解（50 人+）</td></tr>
+          <tr><td>外地深度文化游</td><td>岭南史、近代史切口</td><td>南头古城一日游 + 新安回响</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 08 团队 -->
+    <section id="team">
+      <div class="section-head">
+        <div class="section-num">团队介绍</div>
+        <div class="section-title-wrap">
+          <div class="num-label">08</div>
+          <h2>关于城屿回响工作室</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <p>
+          城屿回响工作室从 <strong>Lood 俱乐部「城市疗愈企划」</strong> 板块孵化而成。
+          我们希望在城市中建立一座「文化岛屿」，设计有趣的文化体验项目，让历史的回响绵延不绝。
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="name">丁汀</div>
+          <div class="edu">95 后 · 香港大学市场营销硕士</div>
+          <div class="role">热爱历史的产品经理<br>草灰蛇线，伏脉千里</div>
+        </div>
+        <div class="team-card">
+          <div class="name">吴斯源</div>
+          <div class="edu">95 后 · 中山大学旅游管理学士</div>
+          <div class="role">搞文化美育 · 前城市规划师</div>
+        </div>
+      </div>
+
+      <div class="img-grid">
+        <img src="assets/team.png" alt="团队介绍" />
+        <img src="assets/product-verify.png" alt="产品成果" />
+        <img src="assets/product-materials.png" alt="物料展示" />
+      </div>
+    </section>
+
+    <!-- 09 FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <div class="section-num">常见问题</div>
+        <div class="section-title-wrap">
+          <div class="num-label">09</div>
+          <h2>带团 FAQ</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="faq-item">
+          <div class="faq-q">Q：周一可以安排吗？</div>
+          <div class="faq-a">A：不建议。县衙、文氏祠、牌匾故事馆、看图说话等周一闭馆，无法完成完整动线。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q：需要提前多久预约？</div>
+          <div class="faq-a">A：场次无需预约；团体采购建议提前 3–5 个工作日确认人数；50 人以上需讲解请提前沟通。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q：玩家卡关怎么办？</div>
+          <div class="faq-a">A：① 小程序「提示」功能；② 每章 3 次免费看答案；③ 同源馆工作人员；④ 公众号后台留言。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q：一套可以几个人用？</div>
+          <div class="faq-a">A：每套材料包对应 1 组兑换码，建议 2–4 人共用一套协作游玩；大团请按人数采购。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q：可以只玩第一章吗？</div>
+          <div class="faq-a">A：可以。团体合作主推 69.9 元全套；若需单章采购，请另行商务洽谈。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q：雨天怎么办？</div>
+          <div class="faq-a">A：部分动线在博物馆室内，但章节间需步行穿梭古城街巷，建议备伞；极端天气以安全为先，可改期。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>公众号精选文章</h3>
+        <ul class="bullets">
+          <li><a href="https://mp.weixin.qq.com/s/f7oqTfQ9MAVdJ1oP8M4OHA" target="_blank" rel="noopener">用解密打开南头古城，深圳才不是没有历史</a></li>
+          <li><a href="https://mp.weixin.qq.com/s/ffAQmaCKgNdF8sXfv6H9Ig" target="_blank" rel="noopener">新安回响可以在小程序直接购买啦！</a></li>
+          <li><a href="https://mp.weixin.qq.com/s/0Da6iSR8mpc7gA5MiYo8Zw" target="_blank" rel="noopener">解密卡住怎么办？【小程序更新】</a></li>
+          <li><a href="https://mp.weixin.qq.com/s/wlNFUbB7nuh62MEtxH_rSA" target="_blank" rel="noopener">地名，可是一个伟大的超链接！</a></li>
+          <li><a href="https://mp.weixin.qq.com/s/3ytacTains_3yqft-Vwrkw" target="_blank" rel="noopener">《天下舆地图》：当西方望远镜遇见中国"天下观"</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+      <div class="contact">
+        <h2>商务联系</h2>
+        <p><strong>取货 / 现场咨询</strong></p>
+        <p>南头古城 · 同源馆（文化同心 / 经济同体 / 山海同貌）</p>
+        <p style="margin-top:1rem;"><strong>团体合作 / 对公结算</strong></p>
+        <p>城屿回响工作室</p>
+        <p>请联系商务对接人获取对公账户、合同及发票信息</p>
+        <p class="note">本文档由城屿回响工作室编制，内容以现场运营规则及小程序当前版本为准。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    © 2026 城屿回响工作室 · 新安回响 · 合作方项目介绍
+  </footer>
+
+</body>
+</html>
